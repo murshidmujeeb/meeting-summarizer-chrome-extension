@@ -1,33 +1,30 @@
-This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
+# Meeting Summarizer
 
-## Getting Started
+A Chrome extension that transcribes and summarises meetings inside the browser. The speech and language models run on your own computer, so the meeting audio is not sent to a server.
 
-First, run the development server:
+## How it works
+
+1. The extension captures the meeting tab's audio.
+2. Whisper (tiny, English) turns speech into text.
+3. Pauses and voice pitch are used to guess when the speaker changes.
+4. Qwen 2.5 (1.5B) writes a short, medium or detailed summary.
+5. You can export the transcript and summary as a PDF.
+
+## Built with
+
+TypeScript, React, Plasmo, Transformers.js, WebLLM, ONNX Runtime Web, Tailwind CSS
+
+## Limits
+
+- English only.
+- The models download the first time you use them, and summaries need a browser with WebGPU.
+- Speaker detection is a simple rule, not a trained model, so it makes mistakes.
+
+## Run it
 
 ```bash
-pnpm dev
-# or
+npm install
 npm run dev
 ```
 
-Open your browser and load the appropriate development build. For example, if you are developing for the chrome browser, using manifest v3, use: `build/chrome-mv3-dev`.
-
-You can start editing the popup by modifying `popup.tsx`. It should auto-update as you make changes. To add an options page, simply add a `options.tsx` file to the root of the project, with a react component default exported. Likewise to add a content page, add a `content.ts` file to the root of the project, importing some module and do some logic, then reload the extension on your browser.
-
-For further guidance, [visit our Documentation](https://docs.plasmo.com/)
-
-## Making production build
-
-Run the following:
-
-```bash
-pnpm build
-# or
-npm run build
-```
-
-This should create a production bundle for your extension, ready to be zipped and published to the stores.
-
-## Submit to the webstores
-
-The easiest way to deploy your Plasmo extension is to use the built-in [bpp](https://bpp.browser.market) GitHub action. Prior to using this action however, make sure to build your extension and upload the first version to the store to establish the basic credentials. Then, simply follow [this setup instruction](https://docs.plasmo.com/framework/workflows/submit) and you should be on your way for automated submission!
+In Chrome, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked**, and select `build/chrome-mv3-dev`.
